@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Building2, Dumbbell, MapPin, Search, Trophy, Users, Waves, ArrowRight } from 'lucide-react';
 import { api } from '../../lib/api';
+import { iniciales } from '../../components/social/Avatar';
 
 interface ComplejoCatalogo {
   id: number;
@@ -10,6 +11,8 @@ interface ComplejoCatalogo {
   tipo: string;
   ciudad: string | null;
   direccion: string | null;
+  foto_portada: string | null;
+  foto_perfil: string | null;
   gym: boolean;
   pileta: boolean;
   ofrece_torneos: boolean;
@@ -83,7 +86,7 @@ export function ComplejosPage() {
 
       {cargando ? (
         <div className="complejos-grid" aria-busy="true">
-          {[0, 1, 2].map((i) => <div key={i} className="skeleton" style={{ height: '11rem' }} />)}
+          {[0, 1, 2].map((i) => <div key={i} className="skeleton" style={{ height: '13.5rem' }} />)}
         </div>
       ) : complejos.length === 0 ? (
         <div className="empty-state">
@@ -104,7 +107,23 @@ export function ComplejosPage() {
         <div className="complejos-grid">
           {complejos.map((c) => (
             <Link key={c.id} to={`/complejos/${c.slug}`} className="complejo-card" aria-label={`Ver complejo ${c.nombre}`}>
-              <div className="fila-entre" style={{ gap: '0.4rem' }}>
+              {/* Mini-portada + avatar (estilo LinkedIn) */}
+              <div className="complejo-card-media" aria-hidden>
+                {c.foto_portada ? (
+                  <img className="complejo-card-portada" src={c.foto_portada} alt="" />
+                ) : (
+                  <div className="complejo-card-portada-fallback" />
+                )}
+                <span className="complejo-card-avatar">
+                  {c.foto_perfil ? (
+                    <img src={c.foto_perfil} alt="" />
+                  ) : (
+                    <b>{iniciales(c.nombre, '')}</b>
+                  )}
+                </span>
+              </div>
+
+              <div className="fila complejo-card-badges" style={{ gap: '0.4rem' }}>
                 <span className={`badge ${c.tipo === 'fraccionado' ? 'badge-info' : 'badge-neutro'}`}>
                   {c.tipo === 'fraccionado' ? 'Fraccionado' : 'Complejo'}
                 </span>

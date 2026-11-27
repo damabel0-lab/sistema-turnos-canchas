@@ -129,6 +129,8 @@ const resumenPublico = (c: ComplejoRow, canchas: CanchaPub[]) => {
     telefono: c.telefono,
     email_contacto: c.email_contacto,
     descripcion: c.descripcion,
+    foto_portada: (c.foto_portada as string | null) ?? null,
+    foto_perfil: (c.foto_perfil as string | null) ?? null,
     gym: !!c.gym,
     pileta: !!c.pileta,
     precio_mensual_gym: c.precio_mensual_gym != null ? Number(c.precio_mensual_gym) : null,
@@ -208,8 +210,6 @@ export async function detallePorSlug(slug: string) {
 
   return {
     ...resumenPublico(complejo, canchas),
-    foto_portada: (complejo.foto_portada as string | null) ?? null,
-    foto_perfil: (complejo.foto_perfil as string | null) ?? null,
     hora_apertura: String(complejo.hora_apertura).slice(0, 5),
     hora_cierre: String(complejo.hora_cierre).slice(0, 5),
     cancelacion_minima_horas: Number(complejo.cancelacion_minima_horas ?? 2),

@@ -3252,6 +3252,66 @@ body {
   border-color: color-mix(in srgb, var(--primario) 45%, var(--border));
 }
 
+/* Mini-portada + avatar circular superpuesto (estilo LinkedIn) */
+.complejo-card-media {
+  position: relative;
+  margin: -0.8rem -0.95rem 0;
+}
+
+.complejo-card-portada,
+.complejo-card-portada-fallback {
+  display: block;
+  width: 100%;
+  height: 86px;
+  object-fit: cover;
+  border-radius: var(--radio-lg, 16px) var(--radio-lg, 16px) 0 0;
+}
+
+.complejo-card-portada-fallback {
+  background:
+    radial-gradient(320px 90px at 20% 140%, var(--primario-soft-2), transparent),
+    repeating-linear-gradient(135deg, transparent 0 22px, color-mix(in srgb, var(--primario) 7%, transparent) 22px 44px);
+}
+
+.complejo-card-avatar {
+  position: absolute;
+  left: 14px;
+  bottom: -26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  border: 3px solid var(--bg-surface);
+  background: var(--primario);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.complejo-card-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.complejo-card-avatar b {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Los badges ceden lugar al avatar superpuesto */
+.complejo-card-badges {
+  align-items: center;
+  min-height: 32px;
+  margin-top: 0.45rem;
+  padding-left: 54px;
+}
+
 .complejo-card-foot {
   display: flex;
   align-items: center;
@@ -3471,12 +3531,76 @@ body {
     repeating-linear-gradient(135deg, transparent 0 26px, color-mix(in srgb, var(--primario) 7%, transparent) 26px 52px);
 }
 
-.perfil-portada-btn {
+/* Cámaras de portada y avatar (solo dueño): aparecen al pasar el mouse */
+.perfil-camara {
   position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--texto-2);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease, color 0.15s ease;
+  z-index: 3;
+}
+
+.perfil-camara:hover {
+  color: var(--texto);
+  transform: scale(1.07);
+}
+
+.perfil-camara:disabled {
+  cursor: wait;
+  opacity: 1;
+}
+
+.perfil-camara-portada {
   top: 0.7rem;
   right: 0.7rem;
-  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
-  backdrop-filter: blur(4px);
+}
+
+.perfil-portada:hover .perfil-camara-portada,
+.perfil-portada:focus-within .perfil-camara-portada {
+  opacity: 1;
+}
+
+.perfil-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  margin-top: -48px;
+}
+
+.perfil-camara-avatar {
+  right: -4px;
+  bottom: 2px;
+  width: 32px;
+  height: 32px;
+}
+
+.perfil-avatar-wrap:hover .perfil-camara-avatar,
+.perfil-avatar-wrap:focus-within .perfil-camara-avatar {
+  opacity: 1;
+}
+
+.perfil-camara-gira {
+  animation: perfil-gira 0.9s linear infinite;
+}
+
+@keyframes perfil-gira {
+  to { transform: rotate(360deg); }
+}
+
+/* Sin hover (celular/tablet): las cámaras quedan siempre visibles */
+@media (hover: none) {
+  .perfil-camara { opacity: 1; }
 }
 
 .perfil-encabezado {
@@ -3493,7 +3617,6 @@ body {
   justify-content: center;
   width: 96px;
   height: 96px;
-  margin-top: -48px;
   border-radius: 9999px;
   border: 4px solid var(--bg-surface);
   background: var(--primario);
@@ -3568,76 +3691,62 @@ body {
   max-width: 72ch;
 }
 
+.perfil-error-fotos {
+  margin: 0.6rem 1.25rem 0;
+}
+
+/* ===== Pestañas del perfil: Inicio / Publicaciones ===== */
+.perfil-pestanas {
+  display: flex;
+  gap: 0.1rem;
+  margin-top: 1.05rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.perfil-pestana {
+  appearance: none;
+  background: none;
+  border: 0;
+  margin: 0 0 -1px;
+  padding: 0.72rem 1.05rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--texto-2);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.perfil-pestana:first-child {
+  padding-left: 1.25rem;
+}
+
+.perfil-pestana:hover {
+  color: var(--texto);
+}
+
+.perfil-pestana.activa {
+  color: var(--primario);
+  border-bottom-color: var(--primario);
+}
+
 @media (max-width: 760px) {
   .perfil-portada { height: 130px; }
   .perfil-encabezado { flex-wrap: wrap; padding: 0; gap: 0.8rem; }
-  .perfil-avatar { width: 78px; height: 78px; margin-top: -40px; border-width: 3px; }
+  .perfil-avatar-wrap { margin-top: -40px; }
+  .perfil-avatar { width: 78px; height: 78px; border-width: 3px; }
   .perfil-monogramo { font-size: 1.7rem; }
   .perfil-datos { padding-top: 0.4rem; }
   .perfil-nombre { font-size: 1.4rem; }
   .perfil-acciones { width: 100%; padding-top: 0; flex-direction: row; flex-wrap: wrap; }
   .perfil-acciones .boton { flex: 1; min-width: 150px; }
   .perfil-descripcion { margin: 0.8rem 0 0; }
+  .perfil-error-fotos { margin: 0.6rem 0 0; }
+  .perfil-pestanas { margin-top: 0.9rem; }
+  .perfil-pestana { padding: 0.65rem 0.8rem; font-size: 0.88rem; }
+  .perfil-pestana:first-child { padding-left: 0; }
   .perfil-chip { white-space: normal; }
-}
-
-/* Editor de fotos (dueño del complejo) */
-.perfil-editor-fotos {
-  margin-top: 1rem;
-  padding: 1rem 1.15rem;
-}
-
-.perfil-editor-fotos-campos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 0.75rem;
-}
-
-@media (max-width: 700px) {
-  .perfil-editor-fotos-campos { grid-template-columns: 1fr; }
-}
-
-.perfil-editor-campo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  font-size: 0.8rem;
-  color: var(--texto-2);
-}
-
-.perfil-editor-campo input[type='file'] {
-  font-size: 0.78rem;
-}
-
-.perfil-editor-preview {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 86px;
-  height: 86px;
-  border-radius: 9999px;
-  overflow: hidden;
-  border: 1px dashed var(--border-strong);
-  background: var(--bg-surface-2);
-}
-
-.perfil-editor-preview img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.perfil-editor-preview .perfil-monogramo {
-  font-size: 1.6rem;
-}
-
-.perfil-editor-preview-portada {
-  width: 100%;
-  max-width: 280px;
-  height: 96px;
-  border-radius: 12px;
 }
 
 /* ===== MURO SOCIAL (publicaciones, likes y comentarios) ===== */
